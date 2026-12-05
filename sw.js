@@ -1,11 +1,11 @@
-const CACHE = 'swish-ladder-v1';
+const CACHE = 'swish-ladder-v2';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './vendor/three.min.js',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k.startsWith('swish-ladder-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 // Network first for the page (so updates arrive), cache first for everything else (works offline, fonts included).
 self.addEventListener('fetch', e => {
