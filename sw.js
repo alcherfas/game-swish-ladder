@@ -1,4 +1,4 @@
-const CACHE = 'swish-ladder-v2';
+const CACHE = 'swish-ladder-v3';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './vendor/three.min.js',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 self.addEventListener('install', e => {
@@ -11,6 +11,9 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
+  // Only this site and its fonts; ads and other third-party requests go straight to the network, uncached.
+  const host = new URL(req.url).hostname;
+  if (new URL(req.url).origin !== self.location.origin && host !== 'fonts.googleapis.com' && host !== 'fonts.gstatic.com') return;
   if (req.mode === 'navigate') {
     e.respondWith(fetch(req).then(r => { const copy = r.clone(); caches.open(CACHE).then(c => c.put('./index.html', copy)); return r; })
       .catch(() => caches.match('./index.html')));
