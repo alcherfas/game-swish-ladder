@@ -2,7 +2,7 @@
 
 A basketball shooting game: climb 41 shots, from a layup on the court to the stands, the stadium roof and rooftops across the city. Hold to fill the meter and let go in the green.
 
-**Play:** https://alcherfas.github.io/game-swish-ladder/
+**Play:** https://decablitz.com/game-swish-ladder/
 
 ## Install on your phone or iPad
 
