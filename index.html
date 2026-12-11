@@ -161,7 +161,7 @@ button:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
     <li><span class="ic" style="background:var(--sky)">4</span><span><b>Make enough shots</b> to unlock the next spot. Court, stands, roof, then the city.</span></li>
   </ul>
   <div class="sticky"><button class="btn green" id="tPlay">Play!</button>
-    <div class="trow"><button class="btn alt" id="tCodes">Codes</button><button class="btn alt" id="tSet">Settings</button><button class="btn alt dev" id="tDev" hidden>Dev mode: Off</button><button class="btn alt dev" id="tGc" hidden>Always green: Off</button></div></div>
+    <div class="trow"><button class="btn alt" id="tCodes">Codes</button><button class="btn alt" id="tSet">Settings</button></div></div>
 </div></div>
 
 <div class="ov" id="settings" hidden><div class="card">
@@ -170,6 +170,7 @@ button:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
   <div class="srow"><div class="top"><span>🏀 Sound effects</span><b id="vSfx"></b></div><input type="range" id="sSfx" min="0" max="100" aria-label="Sound effects volume"></div>
   <div class="srow"><div class="top"><span>📣 Crowd and city sounds</span><b id="vAmb"></b></div><input type="range" id="sAmb" min="0" max="100" aria-label="Crowd and city volume"></div>
   <div class="trow"><button class="btn alt dev" id="sMute">Mute all: Off</button><button class="btn alt" id="sHap">Vibration: On</button></div>
+  <div class="trow"><button class="btn alt dev" id="tDev" hidden>Dev mode: Off</button><button class="btn alt dev" id="tGc" hidden>Always green: Off</button></div>
   <p class="snote">Your settings save with your progress.</p>
 </div></div>
 
@@ -251,19 +252,19 @@ const RAW=[
  ['Stadium Roof',polar(180,31.5,18.9),3,5,'roof','roof'],
  ['Roof Corner',polar(130,31.5,18.9),3,5,'roof','roof'],
  ['Light Tower',polar(45,36,31.4),3,5,'roof','light'],
- ['Stadium Gates',[0,0,79],2,5,'city'],
- ['Parking Lot',[-38,0,92],2,5,'city'],
- ['Bus Stop',[14,0,129],2,5,'city','bus'],
- ['Food Truck Roof',[-44.5,2.9,170],2,5,'city','truck'],
- ['City Park',[80,.03,240],2,5,'city','park'],
- ['Apartment Rooftop',[-64,22,256],2,5,'city',{w:16,d:16,c:0x4a3a34,k:'brick'}],
- ['Parking Garage',[80,14,320],2,5,'city',{w:34,d:44,c:0x55585c,garage:true}],
- ['Water Tower',[-144,34,336],2,5,'city','water'],
- ['Highway Bridge',[0,16,400],2,5,'city','bridge'],
- ['Office Tower',[144,58,464],2,5,'city',{w:24,d:24,c:0x2c3a4a,k:'glass'}],
- ['Clock Tower',[-176,44,496],2,5,'city','clock'],
- ['Skyscraper',[80,140,640],2,5,'city',{w:32,d:32,c:0x1f2a38,k:'glass'}],
- ['Top of the City',[-80,232,720],2,5,'city',{w:36,d:36,c:0x22262e,spire:true,k:'glass'}],
+ ['Stadium Gates',[0,0,79],3,5,'city'],
+ ['Parking Lot',[-38,0,92],3,5,'city'],
+ ['Bus Stop',[14,0,129],3,5,'city','bus'],
+ ['Food Truck Roof',[-44.5,2.9,170],3,5,'city','truck'],
+ ['City Park',[80,.03,240],3,5,'city','park'],
+ ['Apartment Rooftop',[-64,22,256],3,5,'city',{w:16,d:16,c:0x4a3a34,k:'brick'}],
+ ['Parking Garage',[80,14,320],3,5,'city',{w:34,d:44,c:0x55585c,garage:true}],
+ ['Water Tower',[-144,34,336],3,5,'city','water'],
+ ['Highway Bridge',[0,16,400],3,5,'city','bridge'],
+ ['Office Tower',[144,58,464],3,5,'city',{w:24,d:24,c:0x2c3a4a,k:'glass'}],
+ ['Clock Tower',[-176,44,496],3,5,'city','clock'],
+ ['Skyscraper',[80,140,640],3,5,'city',{w:32,d:32,c:0x1f2a38,k:'glass'}],
+ ['Top of the City',[-80,232,720],3,5,'city',{w:36,d:36,c:0x22262e,spire:true,k:'glass'}],
 ];
 const AREA={court:'On the court',stands:'In the stands',roof:'Up top',city:'Around the city'};
 const N=RAW.length;
