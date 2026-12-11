@@ -94,6 +94,7 @@ button:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
 .logo{text-align:center;margin:0 0 18px;position:relative}
 .logo .w{display:block;font:clamp(52px,15vw,88px)/.9 "Luckiest Guy",Fredoka,sans-serif;letter-spacing:.02em;color:#fff;
   text-shadow:0 7px 0 var(--line),4px 0 0 var(--line),-4px 0 0 var(--line),0 -4px 0 var(--line),4px 4px 0 var(--line),-4px 4px 0 var(--line),4px -4px 0 var(--line),-4px -4px 0 var(--line)}
+.logo .madeby{display:block;margin-top:12px;font:600 15px Fredoka;letter-spacing:.08em;color:#fff;opacity:.85;text-shadow:0 2px 0 var(--line)}
 .logo .w1{color:var(--o2);transform:rotate(-5deg)}
 .logo .w2{color:var(--sky);transform:rotate(3deg);margin-top:6px}
 .logo .tag{display:inline-block;margin-top:14px;font:700 14px Fredoka;letter-spacing:.06em;text-transform:uppercase;background:var(--pink);color:#fff;border:3px solid var(--line);border-radius:999px;padding:4px 14px;box-shadow:0 4px 0 var(--line);transform:rotate(-2deg)}
@@ -151,7 +152,7 @@ button:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
 <div id="toast"></div>
 
 <div class="ov" id="title"><div class="card">
-  <div class="logo"><span class="bball" aria-hidden="true"></span><span class="w w1">Swish</span><span class="w w2">Ladder</span><span class="tag">41 shots · paint to sky</span></div>
+  <div class="logo"><span class="bball" aria-hidden="true"></span><span class="w w1">Swish</span><span class="w w2">Ladder</span><span class="tag">41 shots · paint to sky</span><span class="madeby">Made by Niki</span></div>
   <ul class="rules">
     <li><span class="ic" style="background:var(--o)">1</span><span><b>Hold</b> anywhere on the screen. The meter starts climbing.</span></li>
     <li><span class="ic" style="background:var(--go)">2</span><span><b>Let go in the green</b> and it's an automatic bucket.</span></li>
@@ -160,7 +161,7 @@ button:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
     <li><span class="ic" style="background:var(--sky)">4</span><span><b>Make enough shots</b> to unlock the next spot. Court, stands, roof, then the city.</span></li>
   </ul>
   <div class="sticky"><button class="btn green" id="tPlay">Play!</button>
-    <div class="trow"><button class="btn alt" id="tCodes">Codes</button><button class="btn alt" id="tSet">Settings</button><button class="btn alt dev" id="tDev" hidden>Dev mode: Off</button></div></div>
+    <div class="trow"><button class="btn alt" id="tCodes">Codes</button><button class="btn alt" id="tSet">Settings</button></div></div>
 </div></div>
 
 <div class="ov" id="settings" hidden><div class="card">
@@ -169,6 +170,7 @@ button:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
   <div class="srow"><div class="top"><span>🏀 Sound effects</span><b id="vSfx"></b></div><input type="range" id="sSfx" min="0" max="100" aria-label="Sound effects volume"></div>
   <div class="srow"><div class="top"><span>📣 Crowd and city sounds</span><b id="vAmb"></b></div><input type="range" id="sAmb" min="0" max="100" aria-label="Crowd and city volume"></div>
   <div class="trow"><button class="btn alt dev" id="sMute">Mute all: Off</button><button class="btn alt" id="sHap">Vibration: On</button></div>
+  <div class="trow"><button class="btn alt dev" id="tDev" hidden>Dev mode: Off</button><button class="btn alt dev" id="tGc" hidden>Always green: Off</button></div>
   <p class="snote">Your settings save with your progress.</p>
 </div></div>
 
@@ -229,40 +231,40 @@ const RAW=[
  ['Short Corner',[-3.3,0,.5],3,5,'court'],
  ['Free Throw',[0,0,4.6],3,5,'court'],
  ['Elbow Jumper',[2.44,0,4.6],3,5,'court'],
- ['Baseline Jumper',[5.0,0,.6],3,6,'court'],
- ['Top of the Key',[0,0,6.0],3,6,'court'],
- ['Corner Three',[-6.65,0,.6],3,6,'court'],
- ['Three-Pointer',[0,0,7.0],3,6,'court'],
- ['Wing Three',[5.1,0,5.0],3,6,'court'],
- ['Deep Three',[0,0,8.6],2,6,'court'],
- ['Logo Shot',[0,0,10.4],2,6,'court'],
- ['Half Court',[0,0,12.4],2,6,'court'],
- ['Past Half Court',[-2,0,15.5],2,6,'court'],
- ['Three-Quarter Court',[0,0,19],2,6,'court'],
- ['Full Court',[0,0,22.7],2,7,'court'],
- ['Baseline to Baseline',[1.2,0,26.1],1,5,'court'],
- ['Courtside Seats',[8.25,0,8],2,6,'stands'],
- ['Row 3',seat(1,2,11),2,6,'stands'],
- ['Row 6',seat(-1,5,15),2,6,'stands'],
- ['Row 9',seat(1,8,6),1,5,'stands'],
- ['Nosebleeds',seat(-1,11,20),1,5,'stands'],
- ['Top Corner Seats',seat(1,11,.5),1,5,'stands'],
- ['Stadium Roof',polar(180,31.5,18.9),1,5,'roof','roof'],
- ['Roof Corner',polar(130,31.5,18.9),1,5,'roof','roof'],
- ['Light Tower',polar(45,36,31.4),1,5,'roof','light'],
- ['Stadium Gates',[0,0,79],1,5,'city'],
- ['Parking Lot',[-38,0,92],1,5,'city'],
- ['Bus Stop',[14,0,129],1,5,'city','bus'],
- ['Food Truck Roof',[-44.5,2.9,170],1,5,'city','truck'],
- ['City Park',[80,.03,240],1,5,'city','park'],
- ['Apartment Rooftop',[-64,22,256],1,5,'city',{w:16,d:16,c:0x4a3a34,k:'brick'}],
- ['Parking Garage',[80,14,320],1,5,'city',{w:34,d:44,c:0x55585c,garage:true}],
- ['Water Tower',[-144,34,336],1,5,'city','water'],
- ['Highway Bridge',[0,16,400],1,5,'city','bridge'],
- ['Office Tower',[144,58,464],1,5,'city',{w:24,d:24,c:0x2c3a4a,k:'glass'}],
- ['Clock Tower',[-176,44,496],1,5,'city','clock'],
- ['Skyscraper',[80,140,640],1,5,'city',{w:32,d:32,c:0x1f2a38,k:'glass'}],
- ['Top of the City',[-80,232,720],1,5,'city',{w:36,d:36,c:0x22262e,spire:true,k:'glass'}],
+ ['Baseline Jumper',[5.0,0,.6],3,5,'court'],
+ ['Top of the Key',[0,0,6.0],3,5,'court'],
+ ['Corner Three',[-6.65,0,.6],3,5,'court'],
+ ['Three-Pointer',[0,0,7.0],3,5,'court'],
+ ['Wing Three',[5.1,0,5.0],3,5,'court'],
+ ['Deep Three',[0,0,8.6],3,5,'court'],
+ ['Logo Shot',[0,0,10.4],3,5,'court'],
+ ['Half Court',[0,0,12.4],3,5,'court'],
+ ['Past Half Court',[-2,0,15.5],3,5,'court'],
+ ['Three-Quarter Court',[0,0,19],3,5,'court'],
+ ['Full Court',[0,0,22.7],3,5,'court'],
+ ['Baseline to Baseline',[1.2,0,26.1],3,5,'court'],
+ ['Courtside Seats',[8.25,0,8],3,5,'stands'],
+ ['Row 3',seat(1,2,11),3,5,'stands'],
+ ['Row 6',seat(-1,5,15),3,5,'stands'],
+ ['Row 9',seat(1,8,6),3,5,'stands'],
+ ['Nosebleeds',seat(-1,11,20),3,5,'stands'],
+ ['Top Corner Seats',seat(1,11,.5),3,5,'stands'],
+ ['Stadium Roof',polar(180,31.5,18.9),3,5,'roof','roof'],
+ ['Roof Corner',polar(130,31.5,18.9),3,5,'roof','roof'],
+ ['Light Tower',polar(45,36,31.4),3,5,'roof','light'],
+ ['Stadium Gates',[0,0,79],3,5,'city'],
+ ['Parking Lot',[-38,0,92],3,5,'city'],
+ ['Bus Stop',[14,0,129],3,5,'city','bus'],
+ ['Food Truck Roof',[-44.5,2.9,170],3,5,'city','truck'],
+ ['City Park',[80,.03,240],3,5,'city','park'],
+ ['Apartment Rooftop',[-64,22,256],3,5,'city',{w:16,d:16,c:0x4a3a34,k:'brick'}],
+ ['Parking Garage',[80,14,320],3,5,'city',{w:34,d:44,c:0x55585c,garage:true}],
+ ['Water Tower',[-144,34,336],3,5,'city','water'],
+ ['Highway Bridge',[0,16,400],3,5,'city','bridge'],
+ ['Office Tower',[144,58,464],3,5,'city',{w:24,d:24,c:0x2c3a4a,k:'glass'}],
+ ['Clock Tower',[-176,44,496],3,5,'city','clock'],
+ ['Skyscraper',[80,140,640],3,5,'city',{w:32,d:32,c:0x1f2a38,k:'glass'}],
+ ['Top of the City',[-80,232,720],3,5,'city',{w:36,d:36,c:0x22262e,spire:true,k:'glass'}],
 ];
 const AREA={court:'On the court',stands:'In the stands',roof:'Up top',city:'Around the city'};
 const N=RAW.length;
@@ -292,6 +294,7 @@ async function cloudLoad(){try{if(!window.claude||!claude.use)return;const[db,us
   if(rset&&(rset.t||0)>(SAVE.set.t||0)){SAVE.set=Object.assign({},SET0,rset);applyAudio();syncSettings();changedLocal=true}else if(SAVE.set.t&&(!rset||(rset.t||0)<SAVE.set.t))changedRemote=true;
   cloudDoc=ref;if(changedLocal||changedRemote||!d)persist();
   if(changedLocal){sel=nextOpen();buildMenu()}}catch(e){}}
+const gcOn=()=>!!(SAVE.gc&&SAVE.gc.unlocked&&SAVE.gc.on);
 const devOn=()=>!!(SAVE.dev&&SAVE.dev.unlocked&&SAVE.dev.on);
 const open=i=>devOn()||i===0||(SAVE.stars[i-1]||0)>0;
 const nextOpen=()=>{for(let i=0;i<N;i++)if(!SAVE.stars[i])return(i===0||(SAVE.stars[i-1]||0)>0)?i:i-1;return N-1};
@@ -788,11 +791,7 @@ function setAmbience(mode,force){if(!AC||!BUS||(mode===AMBMODE&&!force&&AMB.leng
   const t=AC.currentTime;for(const n of AMB){try{n.g.gain.setTargetAtTime(.0001,t,.4);n.s.stop(t+2)}catch(e){}}AMB=[];
   const bed=(type,f,q,vol,lfo)=>{const s=AC.createBufferSource(),fl=AC.createBiquadFilter(),g=AC.createGain();s.buffer=NB;s.loop=true;fl.type=type;fl.frequency.value=f;fl.Q.value=q;
     g.gain.value=.0001;g.gain.setTargetAtTime(vol,t,.8);s.connect(fl).connect(g).connect(BUS.amb);s.start(t,Math.random());
-    if(lfo){const l=AC.createOscillator(),lg=AC.createGain();l.frequency.value=lfo;lg.gain.value=vol*.4;l.connect(lg).connect(g.gain);l.start(t);l.stop(t+600)}AMB.push({s,g})};
-  if(mode==='arena'){bed('bandpass',520,.7,.09,.13);bed('bandpass',1300,1,.035,.21)}
-  else if(mode==='roof'){bed('bandpass',480,.8,.05,.11);bed('lowpass',180,.7,.06)}
-  else if(mode==='grounds'){bed('bandpass',420,.9,.025,.1);bed('lowpass',160,.7,.05)}
-  else{bed('lowpass',140,.7,.11,.05);bed('bandpass',900,.5,.015)}}
+    if(lfo){const l=AC.createOscillator(),lg=AC.createGain();l.frequency.value=lfo;lg.gain.value=vol*.4;l.connect(lg).connect(g.gain);l.start(t);l.stop(t+600)}AMB.push({s,g})};}
 /* little events on top: crickets outside, distant horns in the city */
 setInterval(()=>{if(!ok()||document.hidden||SAVE.set.amb<=0)return;const t=AC.currentTime,m=AMBMODE;
   if((m==='grounds'||m==='city')&&Math.random()<.5){const o=AC.createGain();o.gain.value=.05;o.connect(BUS.amb);const f=4200+Math.random()*500;
@@ -834,7 +833,7 @@ function starsFor(m){if(m<L.need)return 0;const room=L.shots-L.need,ex=m-L.need;
 const starStr=n=>[0,1,2].map(k=>k<n?'<b>★</b>':'★').join('');
 
 /* make chance: inside green = 100. Outside = 50% at the green's edge, falling in a straight line to 1% at that end of the meter */
-function chanceAt(p){const lo=S.pz-L.ptol,hi=S.pz+L.ptol;if(p>=lo&&p<=hi)return 100;
+function chanceAt(p){if(gcOn())return 100;const lo=S.pz-L.ptol,hi=S.pz+L.ptol;if(p>=lo&&p<=hi)return 100;
   const f=p<lo?(lo-p)/Math.max(1e-6,lo):(p-hi)/Math.max(1e-6,1-hi);return 50-49*Math.min(1,Math.max(0,f))}
 
 function hud(){$('lvN').textContent=L.i+1;$('lname').textContent=L.name;$('dist').textContent=ftOf(L)+' ft'+(L.pos.y>.5?` · ${Math.round(L.pos.y*FT)} ft up`:'');
@@ -884,7 +883,7 @@ function made(){ball.made=true;ball.v.x*=.3;ball.v.z*=.3;ball.v.y*=.6;sfx.swish(
   if(S.green)toast('Green!','green','Automatic bucket');else toast(ball.rim?'In!':'Bucket!','good',`${Math.round(S.odds)}% shot`)}
 
 function resolve(){duck(false);
-  if(!ball.made)sfx.aww();if(!ball.made)toast(ball.kind==='air'?'Airball!':ball.board&&!ball.rim?'Off the glass':'Rim out','bad',`${Math.round(S.odds)}% shot`);
+  if(!ball.made)toast(ball.kind==='air'?'Airball!':ball.board&&!ball.rim?'Off the glass':'Rim out','bad',`${Math.round(S.odds)}% shot`);
   const left=L.shots-S.shots;
   if(left===0||L.need-S.makes>left)return finish();
   newShot()}
@@ -939,13 +938,16 @@ function toTitle(){S.state='menu';['intro','end','menu'].forEach(id=>$(id).hidde
 function toMenu(){S.state='menu';['intro','end','title'].forEach(id=>$(id).hidden=true);$('meter').classList.remove('show');$('hint').style.opacity=0;buildMenu();hud();$('menu').hidden=false}
 $('go').onclick=()=>{ac();showLevel(sel)};
 $('tPlay').onclick=()=>{ac();toMenu()};$('mBack').onclick=toTitle;
-function syncDev(){const b=$('tDev'),u=!!(SAVE.dev&&SAVE.dev.unlocked);b.hidden=!u;b.textContent='Dev mode: '+(devOn()?'On':'Off');b.classList.toggle('on',devOn());b.setAttribute('aria-pressed',devOn())}
+function syncGc(){const b=$('tGc'),u=!!(SAVE.gc&&SAVE.gc.unlocked);b.hidden=!u;b.textContent='Always green: '+(gcOn()?'On':'Off');b.classList.toggle('on',gcOn());b.setAttribute('aria-pressed',gcOn())}
+function syncDev(){syncGc();const b=$('tDev'),u=!!(SAVE.dev&&SAVE.dev.unlocked);b.hidden=!u;b.textContent='Dev mode: '+(devOn()?'On':'Off');b.classList.toggle('on',devOn());b.setAttribute('aria-pressed',devOn())}
 $('tCodes').onclick=()=>{ac();$('title').hidden=true;$('cMsg').textContent='';$('cMsg').className='cmsg';$('cIn').value='';$('codes').hidden=false;setTimeout(()=>$('cIn').focus(),50)};
 $('cBack').onclick=()=>{$('codes').hidden=true;$('title').hidden=false};
 $('cIn').addEventListener('keydown',e=>e.stopPropagation());
 $('cForm').addEventListener('submit',e=>{e.preventDefault();const v=$('cIn').value.trim().toLowerCase().replace(/\s+/g,''),m=$('cMsg');
   if(v==='iamadeveloper'){SAVE.dev={unlocked:true,on:true};persist();syncDev();buildMenu();m.className='cmsg ok';m.textContent='Developer mode unlocked! Every level is open.';sfx.win();confetti();$('cIn').blur()}
+  else if(v==='imgreeneverytime'){SAVE.gc={unlocked:true,on:true};persist();syncGc();m.className='cmsg ok';m.textContent='Always green unlocked! Every shot goes in.';sfx.win();confetti();$('cIn').blur()}
   else{m.className='cmsg bad';m.textContent=v?"That code doesn't work. Check the spelling and try again.":'Type a code first.';sfx.lose()}});
+$('tGc').onclick=()=>{SAVE.gc.on=!SAVE.gc.on;persist();syncGc()};
 $('tDev').onclick=()=>{SAVE.dev.on=!SAVE.dev.on;persist();syncDev();buildMenu()};
 syncDev();
 $('iGo').onclick=()=>{ac();startLevel()};

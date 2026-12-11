@@ -1,4 +1,4 @@
-const CACHE = 'swish-ladder-v4';
+const CACHE = 'swish-ladder-v6';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './vendor/three.min.js',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 self.addEventListener('install', e => {
